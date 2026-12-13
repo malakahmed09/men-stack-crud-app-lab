@@ -109,6 +109,15 @@ app.put('/movies/:movieId', async (req, res) => {
   res.redirect(`/movies/${req.params.movieId}`)
 })
 
+// Delete a movie
+app.delete('/movies/:movieId', async (req, res) => {
+
+  // Delete the movie from MongoDB
+  await Movie.findByIdAndDelete(req.params.movieId)
+
+  res.redirect('/movies')
+})
+
 // Start the server
 app.listen(3000, () => {
   console.log('Listening on port 3000')
