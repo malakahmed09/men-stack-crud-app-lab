@@ -10,6 +10,8 @@ const express = require('express')
 const morgan = require('morgan')
 const app = express()
 
+const Movie = require('./models/movie.js')
+
 // Connect to MongoDB
 mongoose.connect(process.env.MONGODB_URI).catch((error) => {
   console.log('MongoDB connection error:', error.message)
@@ -40,6 +42,24 @@ app.get('/', (req, res) => {
 // Render the new movie page
 app.get('/movies/new', (req, res) => {
   res.render('movies/new.ejs')
+})
+
+
+// Create a new movie
+app.post('/movies', async (req, res) => {
+
+  // Check if the movie has been watched
+  if (req.body.isWatched === 'on') {
+    req.body.isWatched = true
+  } else {
+    req.body.isWatched = false
+  }
+
+  // Save the movie in MongoDB
+  const createdMovie = await Movie.create(req.body)
+  console.log(createdMovie)
+
+  res.redirect('/movies')
 })
 
 // Start the server
