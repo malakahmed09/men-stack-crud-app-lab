@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Details</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <%- include('../partials/nav.ejs') %>
+
+  <main>
+    <h1><%= movie.title %></h1>
+
+    <img src="<%= movie.image %>" alt="<%= movie.title %>" width="200">
+
+    <p>Director: <%= movie.director %></p>
+    <p>Genre: <%= movie.genre %></p>
+    <p>Rating: <%= movie.rating %>/10</p>
+
+    <p>
+      <%= movie.isWatched ? 'Watched' : 'Not Watched' %>
+    </p>
+
+    <a href="/movies/<%= movie._id %>/edit">Edit Movie</a>
+
+    <!-- Delete movie form -->
+    <form action="/movies/<%= movie._id %>?_method=DELETE" method="POST">
+      <button type="submit">Delete Movie</button>
+    </form>
+
+    <a href="/movies">Back to Movies</a>
+  </main>
+
+</body>
+</html>

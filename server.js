@@ -74,6 +74,16 @@ app.get('/movies', async (req, res) => {
   })
 })
 
+// Display one movie
+app.get('/movies/:movieId', async (req, res) => {
+  const foundMovie = await Movie.findById(req.params.movieId)
+  console.log(foundMovie)
+
+  res.render('movies/show.ejs', {
+    movie: foundMovie
+  })
+})
+
 // Start the server
 app.listen(3000, () => {
   console.log('Listening on port 3000')
