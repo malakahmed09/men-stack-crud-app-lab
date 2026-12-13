@@ -1,16 +1,31 @@
-// Import express
-const express = require('express')
+const dotenv = require('dotenv')
+dotenv.config()
 
-// Create the app
+const mongoose = require('mongoose')
+
+const methodOverride = require('method-override')
+
+// server.js
+const express = require('express')
+const morgan = require('morgan')
 const app = express()
 
-// Set EJS as the view engine
-app.set('view engine', 'ejs')
+// Connect to MongoDB
+mongoose.connect(process.env.MONGODB_URI).catch((error) => {
+  console.log('MongoDB connection error:', error.message)
+})
 
-// Middleware to read form data
+mongoose.connection.on('connected', () => {
+  console.log(`Connected to MongoDB ${mongoose.connection.name}`)
+})
+
+app.use(morgan('dev'))
 app.use(express.urlencoded({ extended: false }))
-// Serve static files
+
+// Send the files to the browser
 app.use(express.static('public'))
+
+app.use(methodOverride('_method'))
 
 // Test route
 app.get('/test', (req, res) => {
