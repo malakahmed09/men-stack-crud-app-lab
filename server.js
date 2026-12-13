@@ -37,6 +37,10 @@ app.get('/', (req, res) => {
   res.render('home.ejs')
 })
 
+// Render the new movie page
+app.get('/movies/new', (req, res) => {
+  res.render('movies/new.ejs')
+})
 
 // Start the server
 app.listen(3000, () => {
