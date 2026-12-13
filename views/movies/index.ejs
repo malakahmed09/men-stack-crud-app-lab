@@ -1,8 +1,9 @@
-
+<!-- index.ejs -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Movies</title>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -12,30 +13,23 @@
   <%- include('../partials/nav.ejs') %>
 
   <main>
-    <h1>My Movies</h1>
+    <h1>All Movies</h1>
 
-    <a href="/movies/new">Add New Movie</a>
+    <div class="movies-container">
+      <% movies.forEach((movie) => { %>
 
-    <% movies.forEach((movie) => { %>
+        <a href="/movies/<%= movie._id %>" class="movie-card">
 
-      <div>
-        <h2><%= movie.title %></h2>
+          <% if (movie.image) { %>
+            <img src="<%= movie.image %>" alt="<%= movie.title %>">
+          <% } %>
 
-        <p>Director: <%= movie.director %></p>
+          <h2><%= movie.title %></h2>
 
-        <p>Genre: <%= movie.genre %></p>
+        </a>
 
-        <p>Rating: <%= movie.rating %>/10</p>
-
-        <p>
-          <%= movie.isWatched ? 'Watched' : 'Not Watched' %>
-        </p>
-
-        <a href="/movies/<%= movie._id %>">View Movie</a>
-      </div>
-
-    <% }) %>
-
+      <% }) %>
+    </div>
   </main>
 
 </body>

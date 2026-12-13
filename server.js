@@ -10,6 +10,9 @@ const express = require('express')
 const morgan = require('morgan')
 const app = express()
 
+// Set EJS as the view engine
+app.set('view engine', 'ejs')
+
 const Movie = require('./models/movie.js')
 
 // Connect to MongoDB
@@ -74,6 +77,16 @@ app.get('/movies', async (req, res) => {
   })
 })
 
+// Display the edit page
+app.get('/movies/:movieId/edit', async (req, res) => {
+  const foundMovie = await Movie.findById(req.params.movieId)
+
+  res.render('movies/edit.ejs', {
+    movie: foundMovie
+  })
+})
+
+
 // Display one movie
 app.get('/movies/:movieId', async (req, res) => {
   const foundMovie = await Movie.findById(req.params.movieId)
@@ -84,14 +97,6 @@ app.get('/movies/:movieId', async (req, res) => {
   })
 })
 
-// Display the edit page
-app.get('/movies/:movieId/edit', async (req, res) => {
-  const foundMovie = await Movie.findById(req.params.movieId)
-
-  res.render('movies/edit.ejs', {
-    movie: foundMovie
-  })
-})
 
 // Update a movie
 app.put('/movies/:movieId', async (req, res) => {
