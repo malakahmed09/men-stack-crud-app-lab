@@ -84,6 +84,31 @@ app.get('/movies/:movieId', async (req, res) => {
   })
 })
 
+// Display the edit page
+app.get('/movies/:movieId/edit', async (req, res) => {
+  const foundMovie = await Movie.findById(req.params.movieId)
+
+  res.render('movies/edit.ejs', {
+    movie: foundMovie
+  })
+})
+
+// Update a movie
+app.put('/movies/:movieId', async (req, res) => {
+
+  // Check if the movie has been watched
+  if (req.body.isWatched === 'on') {
+    req.body.isWatched = true
+  } else {
+    req.body.isWatched = false
+  }
+
+  // Update the movie in MongoDB
+  await Movie.findByIdAndUpdate(req.params.movieId, req.body)
+
+  res.redirect(`/movies/${req.params.movieId}`)
+})
+
 // Start the server
 app.listen(3000, () => {
   console.log('Listening on port 3000')
