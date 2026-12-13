@@ -62,6 +62,18 @@ app.post('/movies', async (req, res) => {
   res.redirect('/movies')
 })
 
+// Display all movies
+app.get('/movies', async (req, res) => {
+
+  // Find all movies in MongoDB
+  const allMovies = await Movie.find({})
+  console.log(allMovies)
+
+  res.render('movies/index.ejs', {
+    movies: allMovies
+  })
+})
+
 // Start the server
 app.listen(3000, () => {
   console.log('Listening on port 3000')
